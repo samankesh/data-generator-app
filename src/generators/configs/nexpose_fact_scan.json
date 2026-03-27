@@ -1,0 +1,274 @@
+{
+  "name": "nexpose_fact_scan",
+  "description": "Nexpose/InsightVM fact_scan \u2014 scan execution records with site, engine, duration, status, asset count, and vulnerability counts by severity.",
+  "fields": [
+    {
+      "name": "scan_id",
+      "type": "string",
+      "distribution": {
+        "type": "uuid",
+        "params": {}
+      }
+    },
+    {
+      "name": "site_name",
+      "type": "string",
+      "distribution": {
+        "type": "categorical",
+        "params": {
+          "categories": [
+            "Production-DMZ",
+            "Production-Internal",
+            "Staging-East",
+            "Staging-West",
+            "Corporate-HQ",
+            "Corporate-Remote",
+            "Cloud-AWS-Prod",
+            "Cloud-AWS-Dev",
+            "Cloud-Azure-Prod",
+            "OT-Network-Plant1",
+            "DR-Site-West",
+            "PCI-Cardholder-Env"
+          ],
+          "weights": null
+        }
+      }
+    },
+    {
+      "name": "site_importance",
+      "type": "string",
+      "distribution": {
+        "type": "categorical",
+        "params": {
+          "categories": [
+            "Critical",
+            "High",
+            "Medium",
+            "Low",
+            "Normal"
+          ],
+          "weights": [
+            15,
+            25,
+            30,
+            20,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "name": "scan_template_name",
+      "type": "string",
+      "distribution": {
+        "type": "categorical",
+        "params": {
+          "categories": [
+            "Full audit",
+            "Discovery scan only",
+            "PCI audit",
+            "Web audit",
+            "HIPAA compliance",
+            "CIS benchmark audit",
+            "Exhaustive",
+            "Safe network audit",
+            "Unauthenticated network audit",
+            "Linux RPMs",
+            "Windows patch audit"
+          ],
+          "weights": null
+        }
+      }
+    },
+    {
+      "name": "scan_engine_address",
+      "type": "string",
+      "distribution": {
+        "type": "categorical",
+        "params": {
+          "categories": [
+            "10.0.1.50",
+            "10.0.1.51",
+            "10.50.0.10",
+            "10.50.0.11",
+            "172.16.10.5",
+            "192.168.100.20"
+          ],
+          "weights": null
+        }
+      }
+    },
+    {
+      "name": "started",
+      "type": "timestamp",
+      "distribution": {
+        "type": "timestamp_sequence",
+        "params": {
+          "start_offset_seconds": 604800,
+          "freq_seconds": 14400,
+          "jitter_seconds": 1800
+        }
+      }
+    },
+    {
+      "name": "duration_minutes",
+      "type": "float",
+      "distribution": {
+        "type": "exponential",
+        "params": {
+          "scale": 90
+        }
+      },
+      "post": [
+        {
+          "op": "abs"
+        }
+      ]
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "distribution": {
+        "type": "categorical",
+        "params": {
+          "categories": [
+            "completed",
+            "aborted",
+            "paused"
+          ],
+          "weights": [
+            88,
+            8,
+            4
+          ]
+        }
+      }
+    },
+    {
+      "name": "assets",
+      "type": "int",
+      "distribution": {
+        "type": "poisson",
+        "params": {
+          "lambda": 150
+        }
+      },
+      "post": [
+        {
+          "op": "floor",
+          "value": 1
+        },
+        {
+          "op": "int"
+        }
+      ]
+    },
+    {
+      "name": "vulnerabilities_critical",
+      "type": "int",
+      "distribution": {
+        "type": "poisson",
+        "params": {
+          "lambda": 5
+        }
+      },
+      "post": [
+        {
+          "op": "floor",
+          "value": 0
+        },
+        {
+          "op": "int"
+        }
+      ]
+    },
+    {
+      "name": "vulnerabilities_severe",
+      "type": "int",
+      "distribution": {
+        "type": "poisson",
+        "params": {
+          "lambda": 22
+        }
+      },
+      "post": [
+        {
+          "op": "floor",
+          "value": 0
+        },
+        {
+          "op": "int"
+        }
+      ]
+    },
+    {
+      "name": "vulnerabilities_moderate",
+      "type": "int",
+      "distribution": {
+        "type": "poisson",
+        "params": {
+          "lambda": 60
+        }
+      },
+      "post": [
+        {
+          "op": "floor",
+          "value": 0
+        },
+        {
+          "op": "int"
+        }
+      ]
+    },
+    {
+      "name": "risk_score",
+      "type": "float",
+      "distribution": {
+        "type": "lognormal",
+        "params": {
+          "mean": 9.5,
+          "sigma": 1.2
+        }
+      },
+      "post": [
+        {
+          "op": "abs"
+        },
+        {
+          "op": "round",
+          "decimals": 2
+        }
+      ]
+    }
+  ],
+  "transforms": [
+    {
+      "pattern": "timestamp_add_status_factor",
+      "params": {
+        "from_field": "started",
+        "delta_field": "duration_minutes",
+        "unit": "minutes",
+        "output_field": "finished",
+        "status_field": "status",
+        "completed_value": "completed",
+        "factor_min": 0.1,
+        "factor_max": 0.7
+      }
+    }
+  ],
+  "output_fields": [
+    "scan_id",
+    "site_name",
+    "site_importance",
+    "scan_template_name",
+    "scan_engine_address",
+    "started",
+    "finished",
+    "status",
+    "assets",
+    "vulnerabilities_critical",
+    "vulnerabilities_severe",
+    "vulnerabilities_moderate",
+    "risk_score"
+  ]
+}

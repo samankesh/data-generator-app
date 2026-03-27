@@ -1,0 +1,209 @@
+{
+  "name": "cloudflare_warp_toggles",
+  "description": "Cloudflare WARP toggle change events \u2014 tracks when end users enable or disable the WARP VPN client, with correlated device ID, hostname, serial number, and user email.",
+  "fields": [
+    {
+      "name": "timestamp",
+      "type": "timestamp",
+      "distribution": {
+        "type": "timestamp_sequence",
+        "params": {
+          "start_offset_seconds": 86400,
+          "freq_seconds": 60,
+          "jitter_seconds": 15
+        }
+      }
+    },
+    {
+      "name": "toggled",
+      "type": "boolean",
+      "distribution": {
+        "type": "bernoulli",
+        "params": {
+          "p": 0.45
+        }
+      }
+    },
+    {
+      "name": "device_idx",
+      "type": "int",
+      "internal": true,
+      "distribution": {
+        "type": "categorical",
+        "params": {
+          "categories": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "weights": [
+            8,
+            8,
+            7,
+            8,
+            7,
+            6,
+            7,
+            7,
+            6,
+            6,
+            6,
+            6,
+            6,
+            5,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "name": "device_id",
+      "type": "string",
+      "distribution": {
+        "type": "uuid",
+        "params": {}
+      }
+    },
+    {
+      "name": "device_registration_id",
+      "type": "string",
+      "distribution": {
+        "type": "uuid",
+        "params": {}
+      }
+    },
+    {
+      "name": "account_id",
+      "type": "string",
+      "distribution": {
+        "type": "constant",
+        "params": {
+          "value": "acct-f1e2d3c4b5a6"
+        }
+      }
+    },
+    {
+      "name": "account_name",
+      "type": "string",
+      "distribution": {
+        "type": "constant",
+        "params": {
+          "value": "Acme Corp"
+        }
+      }
+    }
+  ],
+  "transforms": [
+    {
+      "pattern": "lookup",
+      "params": {
+        "index_field": "device_idx",
+        "table": [
+          [
+            "alice-macbook-pro",
+            "C02XA1234B5C",
+            "alice.admin@acme.com"
+          ],
+          [
+            "bob-macbook-air",
+            "C02XB5678D9E",
+            "bob.security@acme.com"
+          ],
+          [
+            "carol-thinkpad-x1",
+            "R90XC1122F3G",
+            "carol.ops@acme.com"
+          ],
+          [
+            "david-macbook-pro",
+            "C02XD3344H5I",
+            "david.eng@acme.com"
+          ],
+          [
+            "eve-surface-pro",
+            "SRF5E6677J8K",
+            "eve.devops@acme.com"
+          ],
+          [
+            "frank-macbook-air",
+            "C02XF9900L1M",
+            "frank.ciso@acme.com"
+          ],
+          [
+            "grace-dell-xps",
+            "4GCX7788M2N",
+            "grace.cloud@acme.com"
+          ],
+          [
+            "hank-macbook-pro",
+            "C02XH2233O4P",
+            "hank.sre@acme.com"
+          ],
+          [
+            "ivan-lenovo-yoga",
+            "R90XI5566Q7R",
+            "ivan.ml@acme.com"
+          ],
+          [
+            "jess-macbook-air",
+            "C02XJ8899S0T",
+            "jess.data@acme.com"
+          ],
+          [
+            "mike-macbook-pro",
+            "C02XK1234U5V",
+            "mike.infra@acme.com"
+          ],
+          [
+            "sara-surface-laptop",
+            "SRF5L5678W9X",
+            "sara.appsec@acme.com"
+          ],
+          [
+            "tom-macbook-air",
+            "C02XM9012Y3Z",
+            "tom.platform@acme.com"
+          ],
+          [
+            "lisa-thinkpad-e14",
+            "R90XN3456A1B",
+            "lisa.analytics@acme.com"
+          ],
+          [
+            "raj-macbook-pro",
+            "C02XO7890C2D",
+            "raj.backend@acme.com"
+          ]
+        ],
+        "output_fields": [
+          "hostname",
+          "serial_number",
+          "user_email"
+        ]
+      }
+    }
+  ],
+  "output_fields": [
+    "timestamp",
+    "account_id",
+    "account_name",
+    "device_id",
+    "device_registration_id",
+    "hostname",
+    "serial_number",
+    "toggled",
+    "user_email"
+  ]
+}

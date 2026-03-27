@@ -1,0 +1,321 @@
+{
+  "name": "wiz_issue_history",
+  "description": "Wiz issue status change history \u2014 open/in-progress/resolved/rejected security findings with severity, cloud entity context, notes, and resolution metadata.",
+  "fields": [
+    {
+      "name": "id",
+      "type": "string",
+      "distribution": {
+        "type": "uuid",
+        "params": {}
+      }
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "distribution": {
+        "type": "categorical",
+        "params": {
+          "categories": [
+            "OPEN",
+            "IN_PROGRESS",
+            "RESOLVED",
+            "REJECTED"
+          ],
+          "weights": [
+            45,
+            15,
+            30,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "name": "severity",
+      "type": "string",
+      "distribution": {
+        "type": "categorical",
+        "params": {
+          "categories": [
+            "CRITICAL",
+            "HIGH",
+            "MEDIUM",
+            "LOW",
+            "INFORMATIONAL"
+          ],
+          "weights": [
+            10,
+            25,
+            35,
+            20,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "name": "created_at",
+      "type": "timestamp",
+      "distribution": {
+        "type": "timestamp_sequence",
+        "params": {
+          "start_offset_seconds": 2592000,
+          "freq_seconds": 600,
+          "jitter_seconds": 120
+        }
+      }
+    },
+    {
+      "name": "days_to_update",
+      "type": "float",
+      "distribution": {
+        "type": "exponential",
+        "params": {
+          "scale": 5
+        }
+      },
+      "post": [
+        {
+          "op": "abs"
+        }
+      ]
+    },
+    {
+      "name": "resolution_reason",
+      "type": "string",
+      "distribution": {
+        "type": "categorical",
+        "params": {
+          "categories": [
+            "FIXED",
+            "FALSE_POSITIVE",
+            "EXCEPTION",
+            "WONT_FIX"
+          ],
+          "weights": [
+            55,
+            20,
+            15,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "name": "note_text",
+      "type": "string",
+      "distribution": {
+        "type": "categorical",
+        "params": {
+          "categories": [
+            "Patched via automated remediation pipeline",
+            "Security team reviewed and confirmed false positive",
+            "Compensating control implemented \u2014 WAF rule active",
+            "Vendor patch applied during maintenance window",
+            "Risk accepted by CISO \u2014 tracked in risk register",
+            "Duplicate of existing issue \u2014 merged with IVE-4492",
+            "Remediated by Terraform apply in prod account",
+            "Fixed in PR #4821 \u2014 deployed to production",
+            "Exception granted per policy \u2014 expires in 90 days",
+            "Auto-closed \u2014 resource no longer exists in inventory",
+            "Firewall rule added to block exploitation path",
+            "Container image rebuilt with patched base layer"
+          ],
+          "weights": null
+        }
+      }
+    },
+    {
+      "name": "note_author_email",
+      "type": "string",
+      "distribution": {
+        "type": "categorical",
+        "params": {
+          "categories": [
+            "devops@acme.com",
+            "security@acme.com",
+            "platform@acme.com",
+            "sre@acme.com",
+            "wiz-bot@acme.com",
+            "ciso@acme.com",
+            "remediation-pipeline@acme.com"
+          ],
+          "weights": null
+        }
+      }
+    },
+    {
+      "name": "entity_name",
+      "type": "string",
+      "distribution": {
+        "type": "categorical",
+        "params": {
+          "categories": [
+            "prod-api-server-01",
+            "prod-api-server-02",
+            "staging-k8s-node-3",
+            "data-pipeline-vm",
+            "analytics-db-primary",
+            "ecs-task-runner-7",
+            "s3-prod-data-bucket",
+            "rds-orders-db",
+            "lambda-auth-fn",
+            "eks-worker-node-12",
+            "gke-cluster-prod",
+            "azure-vm-app-01",
+            "cloudfront-dist-main",
+            "elasticache-prod",
+            "sqs-payment-queue",
+            "redshift-cluster-01",
+            "aurora-mysql-prod",
+            "fargate-task-api",
+            "alb-public-ingress",
+            "nat-gateway-vpc-a"
+          ],
+          "weights": null
+        }
+      }
+    },
+    {
+      "name": "entity_cloud_platform",
+      "type": "string",
+      "distribution": {
+        "type": "categorical",
+        "params": {
+          "categories": [
+            "AWS",
+            "Azure",
+            "GCP"
+          ],
+          "weights": [
+            60,
+            25,
+            15
+          ]
+        }
+      }
+    },
+    {
+      "name": "entity_region",
+      "type": "string",
+      "distribution": {
+        "type": "categorical",
+        "params": {
+          "categories": [
+            "us-east-1",
+            "us-west-2",
+            "eu-west-1",
+            "eu-central-1",
+            "ap-southeast-1",
+            "eastus",
+            "westeurope"
+          ],
+          "weights": [
+            30,
+            20,
+            15,
+            10,
+            10,
+            10,
+            5
+          ]
+        }
+      }
+    }
+  ],
+  "transforms": [
+    {
+      "pattern": "timestamp_add",
+      "params": {
+        "from_field": "created_at",
+        "delta_field": "days_to_update",
+        "unit": "days",
+        "output_field": "updated_at"
+      }
+    },
+    {
+      "pattern": "copy_field",
+      "params": {
+        "source_field": "updated_at",
+        "output_field": "status_changed_at"
+      }
+    },
+    {
+      "pattern": "copy_field",
+      "params": {
+        "source_field": "updated_at",
+        "output_field": "note_created_at"
+      }
+    },
+    {
+      "pattern": "conditional_copy",
+      "params": {
+        "source_field": "updated_at",
+        "output_field": "resolved_at",
+        "condition": {
+          "field": "status",
+          "op": "in",
+          "values": [
+            "RESOLVED",
+            "REJECTED"
+          ]
+        },
+        "when_false": null
+      }
+    },
+    {
+      "pattern": "conditional_null",
+      "params": {
+        "condition": {
+          "field": "status",
+          "op": "not_in",
+          "values": [
+            "RESOLVED",
+            "REJECTED"
+          ]
+        },
+        "when_true_null": [
+          "resolution_reason"
+        ]
+      }
+    },
+    {
+      "pattern": "value_override",
+      "params": {
+        "condition": {
+          "field": "status",
+          "op": "eq",
+          "value": "REJECTED"
+        },
+        "set": {
+          "resolution_reason": "REJECTED_BY_REVIEWER"
+        }
+      }
+    },
+    {
+      "pattern": "name_from_email",
+      "params": {
+        "email_field": "note_author_email",
+        "output_field": "note_author_name"
+      }
+    }
+  ],
+  "output_fields": [
+    "id",
+    "status",
+    "severity",
+    "created_at",
+    "updated_at",
+    "status_changed_at",
+    "resolved_at",
+    "resolution_reason",
+    "note_text",
+    "note_author_email",
+    "note_author_name",
+    "note_created_at",
+    "entity_name",
+    "entity_cloud_platform",
+    "entity_region"
+  ]
+}

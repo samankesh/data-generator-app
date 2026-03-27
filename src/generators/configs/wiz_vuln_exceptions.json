@@ -1,0 +1,524 @@
+{
+  "name": "wiz_vuln_exceptions",
+  "description": "Wiz vulnerability exception workflow \u2014 exception requests with scope, reason, approval status, submitter/reviewer details, and expiry lifecycle.",
+  "fields": [
+    {
+      "name": "id",
+      "type": "string",
+      "distribution": {
+        "type": "uuid",
+        "params": {}
+      }
+    },
+    {
+      "name": "vulnerability_id",
+      "type": "string",
+      "distribution": {
+        "type": "categorical",
+        "params": {
+          "categories": [
+            "CVE-2024-3400",
+            "CVE-2024-21762",
+            "CVE-2023-44487",
+            "CVE-2023-46604",
+            "CVE-2024-1708",
+            "CVE-2024-6387",
+            "CVE-2023-48788",
+            "CVE-2024-4577",
+            "CVE-2024-21887",
+            "CVE-2023-22527",
+            "CVE-2024-27198",
+            "CVE-2024-20353",
+            "ssl-poodle",
+            "apache-log4shell",
+            "spring4shell",
+            "openssl-heartbleed",
+            "ms17-010-eternalblue",
+            "cve-2021-44228-log4j"
+          ],
+          "weights": null
+        }
+      }
+    },
+    {
+      "name": "asset_id",
+      "type": "string",
+      "distribution": {
+        "type": "categorical",
+        "params": {
+          "categories": [
+            "asset-0001",
+            "asset-0002",
+            "asset-0003",
+            "asset-0004",
+            "asset-0005",
+            "asset-0006",
+            "asset-0007",
+            "asset-0008",
+            "asset-0009",
+            "asset-0010",
+            "asset-0011",
+            "asset-0012",
+            "asset-0013",
+            "asset-0014",
+            "asset-0015",
+            "asset-0016",
+            "asset-0017",
+            "asset-0018",
+            "asset-0019",
+            "asset-0020",
+            "asset-0021",
+            "asset-0022",
+            "asset-0023",
+            "asset-0024",
+            "asset-0025",
+            "asset-0026",
+            "asset-0027",
+            "asset-0028",
+            "asset-0029",
+            "asset-0030",
+            "asset-0031",
+            "asset-0032",
+            "asset-0033",
+            "asset-0034",
+            "asset-0035",
+            "asset-0036",
+            "asset-0037",
+            "asset-0038",
+            "asset-0039",
+            "asset-0040",
+            "asset-0041",
+            "asset-0042",
+            "asset-0043",
+            "asset-0044",
+            "asset-0045",
+            "asset-0046",
+            "asset-0047",
+            "asset-0048",
+            "asset-0049",
+            "asset-0050",
+            "asset-0051",
+            "asset-0052",
+            "asset-0053",
+            "asset-0054",
+            "asset-0055",
+            "asset-0056",
+            "asset-0057",
+            "asset-0058",
+            "asset-0059",
+            "asset-0060",
+            "asset-0061",
+            "asset-0062",
+            "asset-0063",
+            "asset-0064",
+            "asset-0065",
+            "asset-0066",
+            "asset-0067",
+            "asset-0068",
+            "asset-0069",
+            "asset-0070",
+            "asset-0071",
+            "asset-0072",
+            "asset-0073",
+            "asset-0074",
+            "asset-0075",
+            "asset-0076",
+            "asset-0077",
+            "asset-0078",
+            "asset-0079",
+            "asset-0080",
+            "asset-0081",
+            "asset-0082",
+            "asset-0083",
+            "asset-0084",
+            "asset-0085",
+            "asset-0086",
+            "asset-0087",
+            "asset-0088",
+            "asset-0089",
+            "asset-0090",
+            "asset-0091",
+            "asset-0092",
+            "asset-0093",
+            "asset-0094",
+            "asset-0095",
+            "asset-0096",
+            "asset-0097",
+            "asset-0098",
+            "asset-0099",
+            "asset-0100",
+            "asset-0101",
+            "asset-0102",
+            "asset-0103",
+            "asset-0104",
+            "asset-0105",
+            "asset-0106",
+            "asset-0107",
+            "asset-0108",
+            "asset-0109",
+            "asset-0110",
+            "asset-0111",
+            "asset-0112",
+            "asset-0113",
+            "asset-0114",
+            "asset-0115",
+            "asset-0116",
+            "asset-0117",
+            "asset-0118",
+            "asset-0119",
+            "asset-0120",
+            "asset-0121",
+            "asset-0122",
+            "asset-0123",
+            "asset-0124",
+            "asset-0125",
+            "asset-0126",
+            "asset-0127",
+            "asset-0128",
+            "asset-0129",
+            "asset-0130",
+            "asset-0131",
+            "asset-0132",
+            "asset-0133",
+            "asset-0134",
+            "asset-0135",
+            "asset-0136",
+            "asset-0137",
+            "asset-0138",
+            "asset-0139",
+            "asset-0140",
+            "asset-0141",
+            "asset-0142",
+            "asset-0143",
+            "asset-0144",
+            "asset-0145",
+            "asset-0146",
+            "asset-0147",
+            "asset-0148",
+            "asset-0149",
+            "asset-0150",
+            "asset-0151",
+            "asset-0152",
+            "asset-0153",
+            "asset-0154",
+            "asset-0155",
+            "asset-0156",
+            "asset-0157",
+            "asset-0158",
+            "asset-0159",
+            "asset-0160",
+            "asset-0161",
+            "asset-0162",
+            "asset-0163",
+            "asset-0164",
+            "asset-0165",
+            "asset-0166",
+            "asset-0167",
+            "asset-0168",
+            "asset-0169",
+            "asset-0170",
+            "asset-0171",
+            "asset-0172",
+            "asset-0173",
+            "asset-0174",
+            "asset-0175",
+            "asset-0176",
+            "asset-0177",
+            "asset-0178",
+            "asset-0179",
+            "asset-0180",
+            "asset-0181",
+            "asset-0182",
+            "asset-0183",
+            "asset-0184",
+            "asset-0185",
+            "asset-0186",
+            "asset-0187",
+            "asset-0188",
+            "asset-0189",
+            "asset-0190",
+            "asset-0191",
+            "asset-0192",
+            "asset-0193",
+            "asset-0194",
+            "asset-0195",
+            "asset-0196",
+            "asset-0197",
+            "asset-0198",
+            "asset-0199",
+            "asset-0200"
+          ],
+          "weights": null
+        }
+      }
+    },
+    {
+      "name": "scope",
+      "type": "string",
+      "distribution": {
+        "type": "categorical",
+        "params": {
+          "categories": [
+            "GLOBAL",
+            "SITE",
+            "ASSET",
+            "INSTANCE"
+          ],
+          "weights": [
+            5,
+            10,
+            60,
+            25
+          ]
+        }
+      }
+    },
+    {
+      "name": "reason",
+      "type": "string",
+      "distribution": {
+        "type": "categorical",
+        "params": {
+          "categories": [
+            "FALSE_POSITIVE",
+            "COMPENSATING_CONTROL",
+            "ACCEPTABLE_RISK",
+            "ACCEPTABLE_USE",
+            "OTHER"
+          ],
+          "weights": [
+            25,
+            35,
+            20,
+            10,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "distribution": {
+        "type": "categorical",
+        "params": {
+          "categories": [
+            "UNDER_REVIEW",
+            "APPROVED",
+            "REJECTED",
+            "RECALLED",
+            "EXPIRED"
+          ],
+          "weights": [
+            15,
+            50,
+            20,
+            5,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "name": "submitted_at",
+      "type": "timestamp",
+      "distribution": {
+        "type": "timestamp_sequence",
+        "params": {
+          "start_offset_seconds": 5184000,
+          "freq_seconds": 3600,
+          "jitter_seconds": 600
+        }
+      }
+    },
+    {
+      "name": "days_to_review",
+      "type": "float",
+      "distribution": {
+        "type": "exponential",
+        "params": {
+          "scale": 2
+        }
+      },
+      "post": [
+        {
+          "op": "abs"
+        }
+      ]
+    },
+    {
+      "name": "expires_in_days",
+      "type": "float",
+      "distribution": {
+        "type": "uniform",
+        "params": {
+          "min": 30,
+          "max": 180
+        }
+      }
+    },
+    {
+      "name": "submitter_email",
+      "type": "string",
+      "distribution": {
+        "type": "categorical",
+        "params": {
+          "categories": [
+            "engineer@acme.com",
+            "devops@acme.com",
+            "platform@acme.com",
+            "cloud-eng@acme.com",
+            "appsec@acme.com",
+            "infrastructure@acme.com"
+          ],
+          "weights": null
+        }
+      }
+    },
+    {
+      "name": "reviewer_email",
+      "type": "string",
+      "distribution": {
+        "type": "categorical",
+        "params": {
+          "categories": [
+            "secmgr@acme.com",
+            "ciso@acme.com",
+            "risk@acme.com",
+            "compliance@acme.com"
+          ],
+          "weights": null
+        }
+      }
+    },
+    {
+      "name": "submitter_comment",
+      "type": "string",
+      "distribution": {
+        "type": "categorical",
+        "params": {
+          "categories": [
+            "WAF rule blocks all inbound exploitation attempts",
+            "Network segmentation prevents lateral movement to this asset",
+            "Vulnerability is in a component not reachable from untrusted input",
+            "Compensating control: IDS signature deployed for this CVE",
+            "This finding is a false positive \u2014 version string is misleading, patch is already applied",
+            "Asset is scheduled for decommission within 30 days",
+            "Confirmed false positive via authenticated scan \u2014 library not in execution path",
+            "Risk accepted \u2014 asset is in isolated lab environment with no prod data",
+            "Emergency exception requested \u2014 patch requires maintenance window approval",
+            "Vendor advisory confirms our configuration is not exploitable",
+            "Penetration test confirmed unexploitable in our network context",
+            "Cloud provider manages patching for this managed service \u2014 exception until next provider update"
+          ],
+          "weights": null
+        }
+      }
+    },
+    {
+      "name": "reviewer_comment",
+      "type": "string",
+      "distribution": {
+        "type": "categorical",
+        "params": {
+          "categories": [
+            "Approved \u2014 WAF coverage verified via pen test report PENTEST-2025-003",
+            "Approved \u2014 network isolation confirmed by security architecture review",
+            "Approved \u2014 decommission tracked in JIRA-8821, expires with asset EOL",
+            "Rejected \u2014 compensating control insufficient; patch required within 30 days",
+            "Approved \u2014 false positive confirmed, closing finding in Wiz",
+            "Approved \u2014 risk register entry created: RR-2025-041",
+            "Rejected \u2014 asset has internet exposure; exception cannot be granted",
+            "Approved \u2014 vendor confirmation accepted; re-evaluate after next patch cycle",
+            "Approved \u2014 lab environment confirmed; no PII or production data present",
+            "Rejected \u2014 CVSS 9.8 with known exploit; patch within SLA required"
+          ],
+          "weights": null
+        }
+      }
+    }
+  ],
+  "transforms": [
+    {
+      "pattern": "timestamp_add",
+      "params": {
+        "from_field": "submitted_at",
+        "delta_field": "days_to_review",
+        "unit": "days",
+        "output_field": "reviewed_at"
+      }
+    },
+    {
+      "pattern": "timestamp_add",
+      "params": {
+        "from_field": "submitted_at",
+        "delta_field": "expires_in_days",
+        "unit": "days",
+        "output_field": "expires_at"
+      }
+    },
+    {
+      "pattern": "name_from_email",
+      "params": {
+        "email_field": "submitter_email",
+        "output_field": "submitter_name"
+      }
+    },
+    {
+      "pattern": "name_from_email",
+      "params": {
+        "email_field": "reviewer_email",
+        "output_field": "reviewer_name"
+      }
+    },
+    {
+      "pattern": "conditional_null",
+      "params": {
+        "condition": {
+          "field": "status",
+          "op": "eq",
+          "value": "UNDER_REVIEW"
+        },
+        "when_true_null": [
+          "reviewed_at",
+          "reviewer_email",
+          "reviewer_name",
+          "reviewer_comment"
+        ]
+      }
+    },
+    {
+      "pattern": "conditional_null",
+      "params": {
+        "condition": {
+          "field": "status",
+          "op": "in",
+          "values": [
+            "REJECTED",
+            "RECALLED"
+          ]
+        },
+        "when_true_null": [
+          "expires_at"
+        ]
+      }
+    }
+  ],
+  "output_fields": [
+    "id",
+    "vulnerability_id",
+    "asset_id",
+    "scope",
+    "reason",
+    "status",
+    "submitted_at",
+    "reviewed_at",
+    "expires_at",
+    "submitter_email",
+    "submitter_name",
+    "reviewer_email",
+    "reviewer_name",
+    "submitter_comment",
+    "reviewer_comment"
+  ]
+}

@@ -1,0 +1,432 @@
+{
+  "name": "nexpose_vuln_exceptions",
+  "description": "Nexpose/InsightVM vulnerability exception workflow \u2014 who submitted, why, approval status, vulnerability details, expiry, and linked asset IP/hostname.",
+  "fields": [
+    {
+      "name": "exception_id",
+      "type": "string",
+      "distribution": {
+        "type": "uuid",
+        "params": {}
+      }
+    },
+    {
+      "name": "scope",
+      "type": "string",
+      "distribution": {
+        "type": "categorical",
+        "params": {
+          "categories": [
+            "Global",
+            "Site",
+            "Asset",
+            "Instance"
+          ],
+          "weights": [
+            5,
+            10,
+            60,
+            25
+          ]
+        }
+      }
+    },
+    {
+      "name": "reason",
+      "type": "string",
+      "distribution": {
+        "type": "categorical",
+        "params": {
+          "categories": [
+            "FALSE_POSITIVE",
+            "COMPENSATING_CONTROL",
+            "ACCEPTABLE_RISK",
+            "ACCEPTABLE_USE",
+            "OTHER"
+          ],
+          "weights": [
+            25,
+            35,
+            20,
+            12,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "distribution": {
+        "type": "categorical",
+        "params": {
+          "categories": [
+            "Approved",
+            "Rejected",
+            "Under Review",
+            "Recalled",
+            "Expired"
+          ],
+          "weights": [
+            48,
+            22,
+            12,
+            6,
+            12
+          ]
+        }
+      }
+    },
+    {
+      "name": "submitted_on",
+      "type": "timestamp",
+      "distribution": {
+        "type": "timestamp_sequence",
+        "params": {
+          "start_offset_seconds": 7776000,
+          "freq_seconds": 7200,
+          "jitter_seconds": 900
+        }
+      }
+    },
+    {
+      "name": "days_to_review",
+      "type": "float",
+      "distribution": {
+        "type": "exponential",
+        "params": {
+          "scale": 3
+        }
+      },
+      "post": [
+        {
+          "op": "abs"
+        }
+      ]
+    },
+    {
+      "name": "expires_in_days",
+      "type": "float",
+      "distribution": {
+        "type": "uniform",
+        "params": {
+          "min": 30,
+          "max": 365
+        }
+      }
+    },
+    {
+      "name": "submitter_comment",
+      "type": "string",
+      "distribution": {
+        "type": "categorical",
+        "params": {
+          "categories": [
+            "WAF rule 10042 blocks all exploitation attempts \u2014 confirmed by AppSec team",
+            "Network segmentation (VLAN 120) prevents untrusted access to this host",
+            "Vendor patch unavailable \u2014 compensating control deployed via IDS signature",
+            "Scheduled for decommission in next sprint \u2014 asset EOL in 14 days",
+            "False positive \u2014 version string reported by banner grab; actual patch confirmed via registry",
+            "PCI exception requested \u2014 formal risk acceptance submitted to QSA",
+            "Business-critical legacy system \u2014 patch requires downtime window, scheduled for Q3",
+            "Confirmed unexploitable \u2014 service bound to localhost only, not network-reachable",
+            "Application firewall blocks the attack vector at the perimeter",
+            "Risk accepted by asset owner \u2014 tracked in GRC platform (RR-2025-019)"
+          ],
+          "weights": null
+        }
+      }
+    },
+    {
+      "name": "reviewer_comment",
+      "type": "string",
+      "distribution": {
+        "type": "categorical",
+        "params": {
+          "categories": [
+            "Approved \u2014 WAF coverage verified by red team exercise RT-2025-004",
+            "Approved \u2014 network isolation confirmed by architecture review board",
+            "Rejected \u2014 compensating control insufficient for Critical severity; patch required within SLA",
+            "Approved \u2014 false positive verified via authenticated scan and registry comparison",
+            "Approved \u2014 decommission tracked in JIRA-9021; exception expires with asset EOL",
+            "Rejected \u2014 CVSS 9.8 with active KEV listing; no exceptions permitted per policy",
+            "Approved \u2014 QSA acknowledgment on file for PCI compensating control",
+            "Approved \u2014 business criticality accepted; monitoring enhanced, re-evaluate in 90 days",
+            "Rejected \u2014 service is externally reachable; isolation claim could not be verified",
+            "Approved \u2014 localhost binding confirmed via nmap and netstat output"
+          ],
+          "weights": null
+        }
+      }
+    },
+    {
+      "name": "vulnerability_idx",
+      "type": "int",
+      "internal": true,
+      "distribution": {
+        "type": "categorical",
+        "params": {
+          "categories": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "weights": null
+        }
+      }
+    },
+    {
+      "name": "asset_idx",
+      "type": "int",
+      "internal": true,
+      "distribution": {
+        "type": "categorical",
+        "params": {
+          "categories": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "weights": null
+        }
+      }
+    }
+  ],
+  "transforms": [
+    {
+      "pattern": "lookup",
+      "params": {
+        "index_field": "vulnerability_idx",
+        "table": [
+          [
+            "ssl-poodle",
+            "SSLv3 POODLE Vulnerability",
+            "Severe"
+          ],
+          [
+            "apache-log4shell",
+            "Apache Log4j Remote Code Execution (Log4Shell)",
+            "Critical"
+          ],
+          [
+            "ms17-010-eternalblue",
+            "Microsoft SMB Remote Code Execution (MS17-010)",
+            "Critical"
+          ],
+          [
+            "openssl-heartbleed",
+            "OpenSSL Heartbleed Information Disclosure",
+            "Severe"
+          ],
+          [
+            "spring4shell-rce",
+            "Spring Framework Remote Code Execution",
+            "Critical"
+          ],
+          [
+            "cve-2024-6387-openssh",
+            "OpenSSH RegreSSHion RCE (CVE-2024-6387)",
+            "Critical"
+          ],
+          [
+            "cve-2023-44487-http2-rapid-reset",
+            "HTTP/2 Rapid Reset DDoS (CVE-2023-44487)",
+            "Severe"
+          ],
+          [
+            "cve-2024-21762-fortios",
+            "FortiOS Out-of-Bounds Write (CVE-2024-21762)",
+            "Critical"
+          ],
+          [
+            "ssl-self-signed-certificate",
+            "Self-Signed TLS Certificate",
+            "Moderate"
+          ],
+          [
+            "http-insecure-headers",
+            "Missing Security Headers (X-Frame, CSP, HSTS)",
+            "Moderate"
+          ],
+          [
+            "smb-signing-disabled",
+            "SMB Signing Not Required",
+            "Moderate"
+          ],
+          [
+            "openssh-weak-ciphers",
+            "OpenSSH Weak Cipher Suites Enabled",
+            "Moderate"
+          ],
+          [
+            "mysql-empty-password",
+            "MySQL Blank Root Password",
+            "Critical"
+          ],
+          [
+            "default-credentials-tomcat",
+            "Apache Tomcat Manager Default Credentials",
+            "Severe"
+          ],
+          [
+            "cve-2021-44228-log4j",
+            "Apache Log4j JNDI Injection (CVE-2021-44228)",
+            "Critical"
+          ]
+        ],
+        "output_fields": [
+          "vulnerability_id",
+          "vulnerability_title",
+          "severity"
+        ]
+      }
+    },
+    {
+      "pattern": "lookup",
+      "params": {
+        "index_field": "asset_idx",
+        "table": [
+          [
+            "10.0.1.10",
+            "prod-web-01.acme.internal"
+          ],
+          [
+            "10.0.1.11",
+            "prod-web-02.acme.internal"
+          ],
+          [
+            "10.0.1.20",
+            "prod-db-primary.acme.internal"
+          ],
+          [
+            "10.0.1.21",
+            "prod-db-replica.acme.internal"
+          ],
+          [
+            "10.50.0.5",
+            "staging-api.acme.internal"
+          ],
+          [
+            "10.50.0.6",
+            "staging-worker.acme.internal"
+          ],
+          [
+            "172.16.1.10",
+            "corp-dc-01.acme.local"
+          ],
+          [
+            "172.16.1.11",
+            "corp-dc-02.acme.local"
+          ],
+          [
+            "192.168.10.5",
+            "corp-laptop-jsmith.acme.local"
+          ]
+        ],
+        "output_fields": [
+          "asset_ip",
+          "host_name"
+        ]
+      }
+    },
+    {
+      "pattern": "timestamp_add",
+      "params": {
+        "from_field": "submitted_on",
+        "delta_field": "days_to_review",
+        "unit": "days",
+        "output_field": "reviewed_on"
+      }
+    },
+    {
+      "pattern": "timestamp_add",
+      "params": {
+        "from_field": "submitted_on",
+        "delta_field": "expires_in_days",
+        "unit": "days",
+        "output_field": "expires_on"
+      }
+    },
+    {
+      "pattern": "conditional_null",
+      "params": {
+        "condition": {
+          "field": "status",
+          "op": "eq",
+          "value": "Under Review"
+        },
+        "when_true_null": [
+          "reviewed_on",
+          "reviewer_comment"
+        ]
+      }
+    },
+    {
+      "pattern": "conditional_null",
+      "params": {
+        "condition": {
+          "field": "status",
+          "op": "in",
+          "values": [
+            "Rejected",
+            "Recalled"
+          ]
+        },
+        "when_true_null": [
+          "expires_on"
+        ]
+      }
+    },
+    {
+      "pattern": "conditional_null",
+      "params": {
+        "condition": {
+          "field": "scope",
+          "op": "in",
+          "values": [
+            "Global",
+            "Site"
+          ]
+        },
+        "when_true_null": [
+          "asset_ip",
+          "host_name"
+        ]
+      }
+    }
+  ],
+  "output_fields": [
+    "exception_id",
+    "scope",
+    "reason",
+    "status",
+    "submitted_on",
+    "reviewed_on",
+    "expires_on",
+    "submitter_comment",
+    "reviewer_comment",
+    "vulnerability_id",
+    "vulnerability_title",
+    "severity",
+    "asset_ip",
+    "host_name"
+  ]
+}

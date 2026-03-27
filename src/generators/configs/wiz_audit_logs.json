@@ -1,0 +1,422 @@
+{
+  "name": "wiz_audit_logs",
+  "description": "Wiz platform admin activity audit logs \u2014 logins, policy changes, user management, integrations, and API key operations.",
+  "fields": [
+    {
+      "name": "id",
+      "type": "string",
+      "distribution": {
+        "type": "uuid",
+        "params": {}
+      }
+    },
+    {
+      "name": "timestamp",
+      "type": "timestamp",
+      "distribution": {
+        "type": "timestamp_sequence",
+        "params": {
+          "start_offset_seconds": 86400,
+          "freq_seconds": 120,
+          "jitter_seconds": 30
+        }
+      }
+    },
+    {
+      "name": "action",
+      "type": "string",
+      "distribution": {
+        "type": "categorical",
+        "params": {
+          "categories": [
+            "Login",
+            "Logout",
+            "UpdateSAMLConfiguration",
+            "UpdateSSOConfiguration",
+            "CreateServiceAccount",
+            "DeleteServiceAccount",
+            "UpdateServiceAccount",
+            "CreateUser",
+            "UpdateUser",
+            "DisableUser",
+            "EnableUser",
+            "DeleteUser",
+            "AddMember",
+            "RemoveMember",
+            "UpdateRoleAssignment",
+            "CreatePolicy",
+            "UpdatePolicy",
+            "DeletePolicy",
+            "CreateIntegration",
+            "UpdateIntegration",
+            "DeleteIntegration",
+            "CreateConnector",
+            "UpdateConnector",
+            "DeleteConnector",
+            "CreateProject",
+            "UpdateProject",
+            "DeleteProject",
+            "CreateReport",
+            "ExportReport",
+            "DeleteReport",
+            "GenerateAPIKey",
+            "RevokeAPIKey",
+            "BulkUpdateIssues",
+            "UpdateNotificationSettings",
+            "CreateAutomationRule",
+            "UpdateAutomationRule",
+            "DeleteAutomationRule"
+          ],
+          "weights": [
+            8,
+            5,
+            2,
+            2,
+            3,
+            2,
+            1,
+            3,
+            4,
+            1,
+            1,
+            1,
+            2,
+            2,
+            3,
+            2,
+            3,
+            1,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            1,
+            2,
+            3,
+            1,
+            2,
+            1,
+            3,
+            2,
+            2,
+            2,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "distribution": {
+        "type": "categorical",
+        "params": {
+          "categories": [
+            "SUCCESS",
+            "FAILED"
+          ],
+          "weights": [
+            95,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "name": "request_id",
+      "type": "string",
+      "distribution": {
+        "type": "uuid",
+        "params": {}
+      }
+    },
+    {
+      "name": "source_ip",
+      "type": "string",
+      "distribution": {
+        "type": "categorical",
+        "params": {
+          "categories": [
+            "10.0.1.10",
+            "10.0.1.11",
+            "10.0.1.12",
+            "203.0.113.10",
+            "203.0.113.55",
+            "198.51.100.45",
+            "192.0.2.1",
+            "10.50.1.22",
+            "172.16.0.5"
+          ],
+          "weights": null
+        }
+      }
+    },
+    {
+      "name": "user_agent",
+      "type": "string",
+      "distribution": {
+        "type": "categorical",
+        "params": {
+          "categories": [
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/122.0",
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/121.0",
+            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120.0",
+            "python-requests/2.31.0",
+            "terraform-provider-wiz/0.14.0",
+            "wiz-cli/2.1.0"
+          ],
+          "weights": null
+        }
+      }
+    },
+    {
+      "name": "actor_type",
+      "type": "string",
+      "distribution": {
+        "type": "categorical",
+        "params": {
+          "categories": [
+            "human",
+            "service_account"
+          ],
+          "weights": [
+            70,
+            30
+          ]
+        }
+      }
+    },
+    {
+      "name": "scopes",
+      "type": "string",
+      "distribution": {
+        "type": "categorical",
+        "params": {
+          "categories": [
+            "[\"read:all\"]",
+            "[\"admin:security\"]",
+            "[\"admin:users\"]",
+            "[\"read:issues\",\"read:vulnerabilities\"]",
+            "[\"admin:audit\"]",
+            "[\"read:inventory\",\"read:issues\"]",
+            "[\"admin:security\",\"admin:users\"]"
+          ],
+          "weights": null
+        }
+      }
+    },
+    {
+      "name": "products",
+      "type": "string",
+      "distribution": {
+        "type": "categorical",
+        "params": {
+          "categories": [
+            "[\"wiz-platform\"]",
+            "[\"wiz-platform\",\"wiz-defend\"]",
+            "[\"wiz-cspm\"]",
+            "[\"wiz-platform\",\"wiz-cspm\",\"wiz-ciem\"]"
+          ],
+          "weights": [
+            40,
+            25,
+            20,
+            15
+          ]
+        }
+      }
+    },
+    {
+      "name": "groups",
+      "type": "string",
+      "distribution": {
+        "type": "categorical",
+        "params": {
+          "categories": [
+            "[\"security-admins\"]",
+            "[\"platform-engineers\"]",
+            "[\"devops-team\"]",
+            "[\"ciso-office\"]",
+            "[\"security-admins\",\"platform-engineers\"]",
+            "[]"
+          ],
+          "weights": [
+            25,
+            20,
+            20,
+            10,
+            15,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "name": "user_idx",
+      "type": "int",
+      "internal": true,
+      "distribution": {
+        "type": "categorical",
+        "params": {
+          "categories": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "weights": null
+        }
+      }
+    },
+    {
+      "name": "svc_idx",
+      "type": "int",
+      "internal": true,
+      "distribution": {
+        "type": "categorical",
+        "params": {
+          "categories": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "weights": null
+        }
+      }
+    }
+  ],
+  "transforms": [
+    {
+      "pattern": "lookup",
+      "params": {
+        "index_field": "user_idx",
+        "table": [
+          [
+            "user-a1b2c3",
+            "alice.admin@acme.com",
+            "Alice Admin"
+          ],
+          [
+            "user-d4e5f6",
+            "bob.security@acme.com",
+            "Bob Security"
+          ],
+          [
+            "user-g7h8i9",
+            "carol.ops@acme.com",
+            "Carol Ops"
+          ],
+          [
+            "user-j0k1l2",
+            "david.eng@acme.com",
+            "David Eng"
+          ],
+          [
+            "user-m3n4o5",
+            "eve.devops@acme.com",
+            "Eve DevOps"
+          ],
+          [
+            "user-p6q7r8",
+            "frank.ciso@acme.com",
+            "Frank CISO"
+          ],
+          [
+            "user-s9t0u1",
+            "grace.cloud@acme.com",
+            "Grace Cloud"
+          ],
+          [
+            "user-v2w3x4",
+            "hank.platform@acme.com",
+            "Hank Platform"
+          ]
+        ],
+        "output_fields": [
+          "user_id",
+          "user_email",
+          "user_name"
+        ]
+      }
+    },
+    {
+      "pattern": "lookup",
+      "params": {
+        "index_field": "svc_idx",
+        "table": [
+          [
+            "svc-terraform-01",
+            "terraform-provisioner"
+          ],
+          [
+            "svc-ci-02",
+            "ci-pipeline-scanner"
+          ],
+          [
+            "svc-siem-03",
+            "splunk-integration"
+          ],
+          [
+            "svc-jira-04",
+            "jira-ticket-sync"
+          ],
+          [
+            "svc-slack-05",
+            "slack-notifier"
+          ]
+        ],
+        "output_fields": [
+          "service_account_id",
+          "service_account_name"
+        ]
+      }
+    },
+    {
+      "pattern": "conditional_null",
+      "params": {
+        "condition": {
+          "field": "actor_type",
+          "op": "eq",
+          "value": "human"
+        },
+        "when_true_null": [
+          "service_account_id",
+          "service_account_name"
+        ],
+        "when_false_null": [
+          "user_id",
+          "user_email",
+          "user_name"
+        ]
+      }
+    }
+  ],
+  "output_fields": [
+    "id",
+    "timestamp",
+    "action",
+    "status",
+    "request_id",
+    "source_ip",
+    "user_agent",
+    "actor_type",
+    "user_id",
+    "user_email",
+    "user_name",
+    "service_account_id",
+    "service_account_name",
+    "scopes",
+    "products",
+    "groups"
+  ]
+}

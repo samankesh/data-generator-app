@@ -1,0 +1,296 @@
+{
+  "name": "cloudflare_access_requests",
+  "description": "Cloudflare Zero Trust Access request logs \u2014 login/logout events per application, with user identity, IdP connection, allow/deny outcome, source IP, and country.",
+  "fields": [
+    {
+      "name": "ray_id",
+      "type": "string",
+      "distribution": {
+        "type": "uuid",
+        "params": {}
+      }
+    },
+    {
+      "name": "datetime",
+      "type": "timestamp",
+      "distribution": {
+        "type": "timestamp_sequence",
+        "params": {
+          "start_offset_seconds": 86400,
+          "freq_seconds": 45,
+          "jitter_seconds": 10
+        }
+      }
+    },
+    {
+      "name": "action",
+      "type": "string",
+      "distribution": {
+        "type": "categorical",
+        "params": {
+          "categories": [
+            "login",
+            "logout",
+            "service_auth"
+          ],
+          "weights": [
+            60,
+            25,
+            15
+          ]
+        }
+      }
+    },
+    {
+      "name": "allowed",
+      "type": "boolean",
+      "distribution": {
+        "type": "bernoulli",
+        "params": {
+          "p": 0.93
+        }
+      }
+    },
+    {
+      "name": "app_idx",
+      "type": "int",
+      "internal": true,
+      "distribution": {
+        "type": "categorical",
+        "params": {
+          "categories": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "weights": [
+            20,
+            15,
+            12,
+            10,
+            10,
+            8,
+            8,
+            7,
+            6,
+            4
+          ]
+        }
+      }
+    },
+    {
+      "name": "user_idx",
+      "type": "int",
+      "internal": true,
+      "distribution": {
+        "type": "categorical",
+        "params": {
+          "categories": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "weights": [
+            12,
+            10,
+            10,
+            12,
+            10,
+            8,
+            8,
+            10,
+            10,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "name": "connection",
+      "type": "string",
+      "distribution": {
+        "type": "categorical",
+        "params": {
+          "categories": [
+            "okta",
+            "azure-ad",
+            "google-workspace",
+            "github",
+            "one-time-pin"
+          ],
+          "weights": [
+            45,
+            25,
+            15,
+            10,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "name": "session_id",
+      "type": "string",
+      "distribution": {
+        "type": "uuid",
+        "params": {}
+      }
+    }
+  ],
+  "transforms": [
+    {
+      "pattern": "lookup",
+      "params": {
+        "index_field": "app_idx",
+        "table": [
+          [
+            "jira.acme.cloudflareaccess.com",
+            "app-uuid-jira-001"
+          ],
+          [
+            "confluence.acme.cloudflareaccess.com",
+            "app-uuid-conf-002"
+          ],
+          [
+            "grafana.acme.cloudflareaccess.com",
+            "app-uuid-graf-003"
+          ],
+          [
+            "jenkins.acme.cloudflareaccess.com",
+            "app-uuid-jenk-004"
+          ],
+          [
+            "vault.acme.cloudflareaccess.com",
+            "app-uuid-vlt-005"
+          ],
+          [
+            "argocd.acme.cloudflareaccess.com",
+            "app-uuid-argo-006"
+          ],
+          [
+            "datadog.acme.cloudflareaccess.com",
+            "app-uuid-ddog-007"
+          ],
+          [
+            "pagerduty.acme.cloudflareaccess.com",
+            "app-uuid-pd-008"
+          ],
+          [
+            "github.acme.cloudflareaccess.com",
+            "app-uuid-gh-009"
+          ],
+          [
+            "k8s-dashboard.acme.cloudflareaccess.com",
+            "app-uuid-k8s-010"
+          ]
+        ],
+        "output_fields": [
+          "app_domain",
+          "app_uid"
+        ]
+      }
+    },
+    {
+      "pattern": "lookup",
+      "params": {
+        "index_field": "user_idx",
+        "table": [
+          [
+            "alice.admin@acme.com",
+            "user-uuid-a1b2c3",
+            "US",
+            "203.0.113.10"
+          ],
+          [
+            "bob.security@acme.com",
+            "user-uuid-d4e5f6",
+            "US",
+            "203.0.113.20"
+          ],
+          [
+            "carol.ops@acme.com",
+            "user-uuid-g7h8i9",
+            "GB",
+            "198.51.100.5"
+          ],
+          [
+            "david.eng@acme.com",
+            "user-uuid-j0k1l2",
+            "US",
+            "10.0.1.50"
+          ],
+          [
+            "eve.devops@acme.com",
+            "user-uuid-m3n4o5",
+            "DE",
+            "198.51.100.45"
+          ],
+          [
+            "frank.ciso@acme.com",
+            "user-uuid-p6q7r8",
+            "US",
+            "203.0.113.55"
+          ],
+          [
+            "grace.cloud@acme.com",
+            "user-uuid-s9t0u1",
+            "SG",
+            "192.0.2.15"
+          ],
+          [
+            "hank.sre@acme.com",
+            "user-uuid-v2w3x4",
+            "CA",
+            "192.0.2.30"
+          ],
+          [
+            "ivan.ml@acme.com",
+            "user-uuid-y5z6a7",
+            "US",
+            "10.50.0.22"
+          ],
+          [
+            "jess.data@acme.com",
+            "user-uuid-b8c9d0",
+            "AU",
+            "203.0.113.60"
+          ]
+        ],
+        "output_fields": [
+          "user_email",
+          "user_id",
+          "country_src",
+          "ip_src"
+        ]
+      }
+    }
+  ],
+  "output_fields": [
+    "ray_id",
+    "datetime",
+    "action",
+    "allowed",
+    "app_domain",
+    "app_uid",
+    "user_email",
+    "user_id",
+    "connection",
+    "country_src",
+    "ip_src",
+    "session_id"
+  ]
+}

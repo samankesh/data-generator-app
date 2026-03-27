@@ -1,0 +1,430 @@
+{
+  "name": "iot_sensors",
+  "description": "IoT sensor telemetry with device metadata, geo-coordinates, and anomaly flags.",
+  "fields": [
+    {
+      "name": "device_id",
+      "type": "string",
+      "distribution": {
+        "type": "categorical",
+        "params": {
+          "categories": [
+            "DEV-0001",
+            "DEV-0002",
+            "DEV-0003",
+            "DEV-0004",
+            "DEV-0005",
+            "DEV-0006",
+            "DEV-0007",
+            "DEV-0008",
+            "DEV-0009",
+            "DEV-0010",
+            "DEV-0011",
+            "DEV-0012",
+            "DEV-0013",
+            "DEV-0014",
+            "DEV-0015",
+            "DEV-0016",
+            "DEV-0017",
+            "DEV-0018",
+            "DEV-0019",
+            "DEV-0020",
+            "DEV-0021",
+            "DEV-0022",
+            "DEV-0023",
+            "DEV-0024",
+            "DEV-0025",
+            "DEV-0026",
+            "DEV-0027",
+            "DEV-0028",
+            "DEV-0029",
+            "DEV-0030",
+            "DEV-0031",
+            "DEV-0032",
+            "DEV-0033",
+            "DEV-0034",
+            "DEV-0035",
+            "DEV-0036",
+            "DEV-0037",
+            "DEV-0038",
+            "DEV-0039",
+            "DEV-0040",
+            "DEV-0041",
+            "DEV-0042",
+            "DEV-0043",
+            "DEV-0044",
+            "DEV-0045",
+            "DEV-0046",
+            "DEV-0047",
+            "DEV-0048",
+            "DEV-0049",
+            "DEV-0050",
+            "DEV-0051",
+            "DEV-0052",
+            "DEV-0053",
+            "DEV-0054",
+            "DEV-0055",
+            "DEV-0056",
+            "DEV-0057",
+            "DEV-0058",
+            "DEV-0059",
+            "DEV-0060",
+            "DEV-0061",
+            "DEV-0062",
+            "DEV-0063",
+            "DEV-0064",
+            "DEV-0065",
+            "DEV-0066",
+            "DEV-0067",
+            "DEV-0068",
+            "DEV-0069",
+            "DEV-0070",
+            "DEV-0071",
+            "DEV-0072",
+            "DEV-0073",
+            "DEV-0074",
+            "DEV-0075",
+            "DEV-0076",
+            "DEV-0077",
+            "DEV-0078",
+            "DEV-0079",
+            "DEV-0080",
+            "DEV-0081",
+            "DEV-0082",
+            "DEV-0083",
+            "DEV-0084",
+            "DEV-0085",
+            "DEV-0086",
+            "DEV-0087",
+            "DEV-0088",
+            "DEV-0089",
+            "DEV-0090",
+            "DEV-0091",
+            "DEV-0092",
+            "DEV-0093",
+            "DEV-0094",
+            "DEV-0095",
+            "DEV-0096",
+            "DEV-0097",
+            "DEV-0098",
+            "DEV-0099",
+            "DEV-0100",
+            "DEV-0101",
+            "DEV-0102",
+            "DEV-0103",
+            "DEV-0104",
+            "DEV-0105",
+            "DEV-0106",
+            "DEV-0107",
+            "DEV-0108",
+            "DEV-0109",
+            "DEV-0110",
+            "DEV-0111",
+            "DEV-0112",
+            "DEV-0113",
+            "DEV-0114",
+            "DEV-0115",
+            "DEV-0116",
+            "DEV-0117",
+            "DEV-0118",
+            "DEV-0119",
+            "DEV-0120",
+            "DEV-0121",
+            "DEV-0122",
+            "DEV-0123",
+            "DEV-0124",
+            "DEV-0125",
+            "DEV-0126",
+            "DEV-0127",
+            "DEV-0128",
+            "DEV-0129",
+            "DEV-0130",
+            "DEV-0131",
+            "DEV-0132",
+            "DEV-0133",
+            "DEV-0134",
+            "DEV-0135",
+            "DEV-0136",
+            "DEV-0137",
+            "DEV-0138",
+            "DEV-0139",
+            "DEV-0140",
+            "DEV-0141",
+            "DEV-0142",
+            "DEV-0143",
+            "DEV-0144",
+            "DEV-0145",
+            "DEV-0146",
+            "DEV-0147",
+            "DEV-0148",
+            "DEV-0149",
+            "DEV-0150",
+            "DEV-0151",
+            "DEV-0152",
+            "DEV-0153",
+            "DEV-0154",
+            "DEV-0155",
+            "DEV-0156",
+            "DEV-0157",
+            "DEV-0158",
+            "DEV-0159",
+            "DEV-0160",
+            "DEV-0161",
+            "DEV-0162",
+            "DEV-0163",
+            "DEV-0164",
+            "DEV-0165",
+            "DEV-0166",
+            "DEV-0167",
+            "DEV-0168",
+            "DEV-0169",
+            "DEV-0170",
+            "DEV-0171",
+            "DEV-0172",
+            "DEV-0173",
+            "DEV-0174",
+            "DEV-0175",
+            "DEV-0176",
+            "DEV-0177",
+            "DEV-0178",
+            "DEV-0179",
+            "DEV-0180",
+            "DEV-0181",
+            "DEV-0182",
+            "DEV-0183",
+            "DEV-0184",
+            "DEV-0185",
+            "DEV-0186",
+            "DEV-0187",
+            "DEV-0188",
+            "DEV-0189",
+            "DEV-0190",
+            "DEV-0191",
+            "DEV-0192",
+            "DEV-0193",
+            "DEV-0194",
+            "DEV-0195",
+            "DEV-0196",
+            "DEV-0197",
+            "DEV-0198",
+            "DEV-0199",
+            "DEV-0200"
+          ],
+          "weights": null
+        }
+      }
+    },
+    {
+      "name": "sensor_type",
+      "type": "string",
+      "distribution": {
+        "type": "categorical",
+        "params": {
+          "categories": [
+            "temperature",
+            "humidity",
+            "pressure",
+            "vibration"
+          ],
+          "weights": [
+            30,
+            25,
+            25,
+            20
+          ]
+        }
+      }
+    },
+    {
+      "name": "battery_level",
+      "type": "float",
+      "distribution": {
+        "type": "uniform",
+        "params": {
+          "min": 10,
+          "max": 100
+        }
+      },
+      "post": [
+        {
+          "op": "round",
+          "decimals": 1
+        }
+      ]
+    },
+    {
+      "name": "latitude",
+      "type": "float",
+      "distribution": {
+        "type": "normal",
+        "params": {
+          "mean": 37.7,
+          "std": 5
+        }
+      },
+      "post": [
+        {
+          "op": "round",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "name": "longitude",
+      "type": "float",
+      "distribution": {
+        "type": "normal",
+        "params": {
+          "mean": -122.4,
+          "std": 5
+        }
+      },
+      "post": [
+        {
+          "op": "round",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "name": "signal_strength",
+      "type": "float",
+      "distribution": {
+        "type": "normal",
+        "params": {
+          "mean": -70,
+          "std": 10
+        }
+      },
+      "post": [
+        {
+          "op": "round",
+          "decimals": 1
+        }
+      ]
+    },
+    {
+      "name": "timestamp",
+      "type": "timestamp",
+      "distribution": {
+        "type": "timestamp_sequence",
+        "params": {
+          "start_offset_seconds": 3600,
+          "freq_seconds": 5,
+          "jitter_seconds": 1
+        }
+      }
+    },
+    {
+      "name": "is_anomaly",
+      "type": "boolean",
+      "distribution": {
+        "type": "bernoulli",
+        "params": {
+          "p": 0.02
+        }
+      }
+    },
+    {
+      "name": "value",
+      "type": "float",
+      "distribution": {
+        "type": "normal",
+        "params": {
+          "mean": 22,
+          "std": 8
+        }
+      }
+    }
+  ],
+  "transforms": [
+    {
+      "pattern": "category_distribution",
+      "params": {
+        "category_field": "sensor_type",
+        "output_field": "value",
+        "distributions": {
+          "temperature": {
+            "type": "normal",
+            "params": {
+              "mean": 22,
+              "std": 8
+            }
+          },
+          "humidity": {
+            "type": "normal",
+            "params": {
+              "mean": 55,
+              "std": 15
+            }
+          },
+          "pressure": {
+            "type": "normal",
+            "params": {
+              "mean": 1013,
+              "std": 20
+            }
+          },
+          "vibration": {
+            "type": "normal",
+            "params": {
+              "mean": 2.5,
+              "std": 1.2
+            }
+          }
+        },
+        "post": [
+          {
+            "op": "round",
+            "decimals": 3
+          }
+        ]
+      }
+    },
+    {
+      "pattern": "anomaly_spike",
+      "params": {
+        "value_field": "value",
+        "condition": {
+          "field": "is_anomaly",
+          "op": "eq",
+          "value": true
+        },
+        "spike_min": 2.0,
+        "spike_max": 4.0,
+        "post": [
+          {
+            "op": "round",
+            "decimals": 3
+          }
+        ]
+      }
+    },
+    {
+      "pattern": "value_map",
+      "params": {
+        "input_field": "sensor_type",
+        "output_field": "unit",
+        "mapping": {
+          "temperature": "celsius",
+          "humidity": "percent",
+          "pressure": "hPa",
+          "vibration": "mm/s"
+        },
+        "default": "unknown"
+      }
+    }
+  ],
+  "output_fields": [
+    "device_id",
+    "sensor_type",
+    "value",
+    "unit",
+    "battery_level",
+    "latitude",
+    "longitude",
+    "signal_strength",
+    "timestamp",
+    "is_anomaly"
+  ]
+}

@@ -1,0 +1,37 @@
+bundle:
+  name: data-generator-app
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Workspace credentials are NOT hardcoded here — they come from environment
+# variables set by deploy.sh:
+#   DATABRICKS_HOST             → workspace URL
+#   DATABRICKS_CONFIG_PROFILE   → CLI profile from ~/.databrickscfg
+#
+# The only variable here is app_name, which can differ per deployment.
+# Override with: --var="app_name=my-app"
+# ──────────────────────────────────────────────────────────────────────────────
+variables:
+  app_name:
+    description: "Databricks App resource name — must be unique per workspace"
+    default: "data-generator"
+
+# Force-include app.yaml even though it's in .gitignore.
+# deploy.sh generates it from app.yaml.template before running bundle deploy.
+sync:
+  include:
+    - app.yaml
+
+targets:
+  dev:
+    mode: development
+    default: true
+
+  prod:
+    mode: production
+
+resources:
+  apps:
+    data-generator:
+      name:             "${var.app_name}"
+      description:      "Dynamic data generation app for pipeline demos"
+      source_code_path: .
